@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracker</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<main class="app-shell">
+<header class="app-header">
+<div>
+<p class="eyebrow">Personal Finance</p>
+<h1>Expense Tracker</h1>
+</div>
+<div class="header-balance">
+<span>Remaining</span>
+<strong>&#8377;<span id="remaining">0</span></strong>
+</div>
+</header>
+
+<section class="summary-grid" aria-label="Account summary">
+<div class="metric-card">
+<span>Budget</span>
+<strong>&#8377;<span id="budget">0</span></strong>
+</div>
+<div class="metric-card accent">
+<span>Total Expenses</span>
+<strong>&#8377;<span id="totalExpense">0</span></strong>
+</div>
+<div class="metric-card">
+<span>Categories</span>
+<strong id="categoryCount">0</strong>
+</div>
+</section>
+
+<section class="workspace">
+<div class="panel budget-panel">
+<div class="panel-heading">
+<h2>Budget</h2>
+</div>
+<div class="inline-form">
+<input id="budgetInput" type="number" placeholder="Budget">
+<button id="setBudget" class="primary-button">Set Budget</button>
+</div>
+</div>
+
+<div class="panel expense-panel">
+<div class="panel-heading">
+<h2>Add Expense</h2>
+</div>
+<div class="expense-form">
+<input id="name" type="text" placeholder="Expense name">
+<input id="amount" type="number" placeholder="Amount">
+<select id="category">
+<option>Food</option>
+<option>Travel</option>
+<option>Shopping</option>
+<option>Bills</option>
+<option>Entertainment</option>
+<option>Other</option>
+</select>
+<input id="date" type="date">
+<button id="addExpense" class="primary-button">Add Expense</button>
+</div>
+</div>
+
+<div class="panel chart-panel">
+<div class="panel-heading">
+<h2>Categories</h2>
+</div>
+<div class="chart-wrap">
+<canvas id="expenseChart"></canvas>
+</div>
+</div>
+</section>
+
+<section class="panel table-panel">
+<div class="panel-heading">
+<h2>Expenses</h2>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Category</th>
+<th>Amount</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="expenseTable"></tbody>
+</table>
+</div>
+</section>
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>
